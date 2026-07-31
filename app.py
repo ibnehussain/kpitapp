@@ -8,7 +8,12 @@ the index.html template when accessed at the root URL.
 """
 from flask import Flask, render_template
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="frontend",   # render_template('index.html') → frontend/index.html
+    static_folder="frontend",     # static files served from frontend/
+    static_url_path="",           # mounted at URL root → /assets/css/style.css works
+)
 
 @app.route('/')
 def home():
