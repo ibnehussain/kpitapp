@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Weather dashboard with city search, current conditions, 5-day forecast, and favorite cities."
+    />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <div class="container">
+        <h1 class="app-title">Weather Dashboard</h1>
+        <p class="app-subtitle">Current weather and 5-day outlook</p>
+      </div>
+    </header>
+
+    <main class="dashboard" role="main">
+      <section class="search-panel" aria-labelledby="search-heading">
+        <div class="container">
+          <h2 id="search-heading">Find a city</h2>
+          <form id="city-search-form" class="search-form" novalidate>
+            <label for="city-input">City name</label>
+            <div class="input-row">
+              <input
+                id="city-input"
+                name="city"
+                type="text"
+                placeholder="e.g., London"
+                autocomplete="off"
+                required
+              />
+              <button type="submit">Search</button>
+            </div>
+            <p id="search-error" class="form-error" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="current-weather" aria-labelledby="current-weather-heading">
+        <div class="container">
+          <h2 id="current-weather-heading">Current weather</h2>
+          <article id="current-card" class="weather-card" aria-live="polite">
+            <header class="weather-card-header">
+              <h3 id="current-city">No city selected</h3>
+              <p id="current-condition">--</p>
+            </header>
+            <div class="weather-stats">
+              <p><span>Temperature:</span> <strong id="current-temp">--</strong></p>
+              <p><span>Humidity:</span> <strong id="current-humidity">--</strong></p>
+              <p><span>Wind:</span> <strong id="current-wind">--</strong></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="forecast" aria-labelledby="forecast-heading">
+        <div class="container">
+          <h2 id="forecast-heading">5-day forecast</h2>
+          <div id="forecast-grid" class="forecast-grid" aria-live="polite">
+            <article class="forecast-item" aria-hidden="true">
+              <p class="forecast-date">Date</p>
+              <p class="forecast-condition">Condition</p>
+              <p class="forecast-temp">H: -- / L: --</p>
+            </article>
+            <article class="forecast-item" aria-hidden="true">
+              <p class="forecast-date">Date</p>
+              <p class="forecast-condition">Condition</p>
+              <p class="forecast-temp">H: -- / L: --</p>
+            </article>
+            <article class="forecast-item" aria-hidden="true">
+              <p class="forecast-date">Date</p>
+              <p class="forecast-condition">Condition</p>
+              <p class="forecast-temp">H: -- / L: --</p>
+            </article>
+            <article class="forecast-item" aria-hidden="true">
+              <p class="forecast-date">Date</p>
+              <p class="forecast-condition">Condition</p>
+              <p class="forecast-temp">H: -- / L: --</p>
+            </article>
+            <article class="forecast-item" aria-hidden="true">
+              <p class="forecast-date">Date</p>
+              <p class="forecast-condition">Condition</p>
+              <p class="forecast-temp">H: -- / L: --</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <aside class="favorites" aria-labelledby="favorites-heading">
+        <div class="container">
+          <div class="favorites-header">
+            <h2 id="favorites-heading">Favorite cities</h2>
+            <button id="add-favorite-btn" type="button">Add current city</button>
+          </div>
+          <ul id="favorites-list" class="favorites-list" aria-live="polite">
+            <li class="favorite-empty">No favorites yet.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <p>Weather data source: Mock API (v1)</p>
+      </div>
+    </footer>
+
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>
